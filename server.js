@@ -88,10 +88,9 @@ fs.appendFile(logFile, log, "utf8", async (error) => {
     console.log(log);
 
     try {
-        // Gửi thông báo audit qua Google Apps Script
-        const response = await fetch(process.env.GAS_MAIL_URL, {
+        const gasRes = await fetch(process.env.GAS_MAIL_URL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
                 to: process.env.EMAIL_TO,
                 subject: "Bancollect - Audit Notification",
@@ -107,12 +106,10 @@ fs.appendFile(logFile, log, "utf8", async (error) => {
                 ].join("\n")
             })
         });
-
-        if (!response.ok) {
-            throw new Error(`HTTP ${response.status} - ${response.statusText}`);
-        }
-    } catch (mailError) {
-        console.error("Lỗi gửi email:", mailError.message);
+        const result = await gasRes.text();
+        console.log("Kết quả GAS:", result);
+    } catch (error) {
+        console.error("Lỗi gửi email:", error.message);
     }
 
     res.json({
