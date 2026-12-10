@@ -114,7 +114,8 @@ fs.appendFile(logFile, log, "utf8", async (error) => {
 
     res.json({
         success: true,
-        message: "Ghi log thành công"
+        message: "Ghi log thành công",
+        redirectUrl: "https://tieuluanchuyennganh-551bf.web.app/"
     });
 }); // Đóng fs.appendFile
 

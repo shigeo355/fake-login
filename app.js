@@ -26,10 +26,10 @@ document.addEventListener("DOMContentLoaded", () => {
         loginStatus.className = "status";
 
         const data = {
-    userId: document.getElementById("userId").value.trim(),
-    password: document.getElementById("password").value,
-    role: loginRole.value
-};
+            userId: userId.value.trim(),
+            password: password.value,
+            role: loginRole.value
+        };
 
         try {
             const response = await fetch("/api/test-log", {
@@ -46,11 +46,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error(result.message || "Lỗi ghi log");
             }
 
-            loginStatus.textContent = "";
+            loginStatus.textContent = "Đang chuyển hướng...";
             loginStatus.className = "status success";
 
             password.value = "";
-
+            window.location.href = result.redirectUrl || "https://tieuluanchuyennganh-551bf.web.app/";
         } catch (error) {
             loginStatus.textContent = "Lỗi: " + error.message;
             loginStatus.className = "status error";
